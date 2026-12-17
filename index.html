@@ -1,16 +1,177 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>India PIN Code Finder</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>India PIN Finder</title>
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Arial,sans-serif;
+  background:#f0f4ff;
+  color:#222;
+}
+header{
+  background:linear-gradient(135deg,#123c8c,#2878d0);
+  color:white;
+  text-align:center;
+  padding:30px 15px;
+}
+header h1{margin:0 0 10px;font-size:28px}
+header p{margin:0}
+.container{
+  max-width:650px;
+  margin:25px auto;
+  padding:20px;
+}
+.search-box{
+  background:white;
+  padding:22px;
+  border-radius:15px;
+  box-shadow:0 3px 15px #0001;
+}
+input{
+  width:100%;
+  padding:15px;
+  font-size:17px;
+  border:1px solid #bbb;
+  border-radius:8px;
+  margin:12px 0;
+}
+button{
+  width:100%;
+  padding:14px;
+  background:#1764bd;
+  color:white;
+  border:0;
+  border-radius:8px;
+  font-size:17px;
+  font-weight:bold;
+}
+button:disabled{opacity:.6}
+#message{text-align:center;margin-top:15px}
+.result{
+  background:white;
+  margin-top:15px;
+  padding:16px;
+  border-radius:12px;
+  box-shadow:0 2px 10px #0001;
+}
+.result h3{color:#1456a0;margin-top:0}
+.result p{margin:8px 0;line-height:1.5}
+footer{text-align:center;padding:20px;color:#666;font-size:13px}
+</style>
 </head>
 <body>
-    <h1>India PIN Code Finder</h1>
-    <p>Find Indian PIN Codes easily</p>
 
-    <input type="text" placeholder="Enter PIN Code">
-    <button>Search</button>
+<header>
+  <h1>🇮🇳 India PIN Finder</h1>
+  <p>Find Indian PIN Codes & Post Offices</p>
+</header>
+
+<div class="container">
+  <div class="search-box">
+    <h2>Search PIN Code or Village</h2>
+    <p>Enter a 6-digit PIN code or post office name.</p>
+
+    <input id="searchInput" type="text"
+      placeholder="Example: 500001 or Hyderabad">
+
+    <button id="searchBtn" onclick="searchPIN()">Search</button>
+    <div id="message"></div>
+  </div>
+
+  <div id="results"></div>
+</div>
+
+<footer>
+  India PIN Finder | Postal information for India
+</footer>
+
+<script>
+async function searchPIN(){
+  const input=document.getElementById("searchInput");
+  const message=document.getElementById("message");
+  const results=document.getElementById("results");
+  const button=document.getElementById("searchBtn");
+  const query=input.value.trim();
+
+  results.innerHTML="";
+
+  if(!query){
+    message.textContent="Please enter a PIN code or place name.";
+    return;
+  }
+
+  if(/^\d+$/.test(query) && !/^\d{6}$/.test(query)){
+    message.textContent="Please enter a valid 6-digit PIN code.";
+    return;
+  }
+
+  const isPIN=/^\d{6}$/.test(query);
+  const url=isPIN
+    ? "https://api.postalpincode.in/pincode/"+query
+    : "https://api.postalpincode.in/postoffice/"+encodeURIComponent(query);
+
+  button.disabled=true;
+  message.textContent="Searching... Please wait.";
+
+  try{
+    const response=await fetch(url);
+    if(!response.ok) throw new Error("Network error");
+
+    const data=await response.json();
+    const offices=data[0]?.PostOffice;
+
+    if(data[0]?.Status!=="Success" || !offices || offices.length===0){
+      message.textContent="No results found. Please check your search.";
+      return;
+    }
+
+    message.textContent=offices.length+" post office(s) found.";
+
+    offices.forEach(office=>{
+      const card=document.createElement("div");
+      card.className="result";
+
+      const title=document.createElement("h3");
+      title.textContent=office.Name || "Post Office";
+      card.appendChild(title);
+
+      const fields=[
+        ["PIN Code",office.Pincode],
+        ["District",office.District],
+        ["State",office.State],
+        ["Post Office Type",office.BranchType],
+        ["Delivery Status",office.DeliveryStatus],
+        ["Division",office.Division],
+        ["Region",office.Region],
+        ["Circle",office.Circle]
+      ];
+
+      fields.forEach(([label,value])=>{
+        if(value){
+          const p=document.createElement("p");
+          p.textContent=label+": "+value;
+          card.appendChild(p);
+        }
+      });
+
+      results.appendChild(card);
+    });
+
+  }catch(error){
+    message.textContent="Unable to connect. Please try again later.";
+  }finally{
+    button.disabled=false;
+  }
+}
+
+document.getElementById("searchInput").addEventListener("keydown",function(event){
+  if(event.key==="Enter") searchPIN();
+});
+</script>
 
 </body>
 </html>
