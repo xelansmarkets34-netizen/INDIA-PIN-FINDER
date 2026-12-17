@@ -6,172 +6,201 @@
 <title>India PIN Finder</title>
 <style>
 *{box-sizing:border-box}
-body{
-  margin:0;
-  font-family:Arial,sans-serif;
-  background:#f0f4ff;
-  color:#222;
-}
-header{
-  background:linear-gradient(135deg,#123c8c,#2878d0);
-  color:white;
-  text-align:center;
-  padding:30px 15px;
-}
-header h1{margin:0 0 10px;font-size:28px}
+body{margin:0;font-family:Arial,sans-serif;background:#f0f4ff;color:#222}
+header{background:linear-gradient(135deg,#123c8c,#2878d0);color:white;text-align:center;padding:28px 12px}
+header h1{margin:0 0 10px;font-size:27px}
 header p{margin:0}
-.container{
-  max-width:650px;
-  margin:25px auto;
-  padding:20px;
-}
-.search-box{
-  background:white;
-  padding:22px;
-  border-radius:15px;
-  box-shadow:0 3px 15px #0001;
-}
-input{
-  width:100%;
-  padding:15px;
-  font-size:17px;
-  border:1px solid #bbb;
-  border-radius:8px;
-  margin:12px 0;
-}
-button{
-  width:100%;
-  padding:14px;
-  background:#1764bd;
-  color:white;
-  border:0;
-  border-radius:8px;
-  font-size:17px;
-  font-weight:bold;
-}
-button:disabled{opacity:.6}
-#message{text-align:center;margin-top:15px}
-.result{
-  background:white;
-  margin-top:15px;
-  padding:16px;
-  border-radius:12px;
-  box-shadow:0 2px 10px #0001;
-}
+main{max-width:700px;margin:22px auto;padding:12px}
+.panel,.result{background:white;padding:18px;border-radius:13px;margin-bottom:16px;box-shadow:0 3px 12px #0001}
+h2{font-size:20px;margin-top:0;color:#174d91}
+input,select{width:100%;padding:13px;margin:8px 0 14px;border:1px solid #bbb;border-radius:8px;font-size:16px;background:white}
+button{width:100%;padding:14px;background:#1764bd;color:white;border:0;border-radius:8px;font-size:16px;font-weight:bold}
+button:disabled{opacity:.5}
+#message{padding:10px;text-align:center;line-height:1.5}
 .result h3{color:#1456a0;margin-top:0}
 .result p{margin:8px 0;line-height:1.5}
+.small{font-size:13px;color:#666;line-height:1.5}
 footer{text-align:center;padding:20px;color:#666;font-size:13px}
 </style>
 </head>
 <body>
-
 <header>
-  <h1>🇮🇳 India PIN Finder</h1>
-  <p>Find Indian PIN Codes & Post Offices</p>
+<h1>🇮🇳 India PIN Finder</h1>
+<p>Find Indian PIN Codes & Post Offices</p>
 </header>
 
-<div class="container">
-  <div class="search-box">
-    <h2>Search PIN Code or Village</h2>
-    <p>Enter a 6-digit PIN code or post office name.</p>
+<main>
+<section class="panel">
+<h2>Search by PIN Code</h2>
+<input id="pin" type="text" inputmode="numeric" maxlength="6" placeholder="Enter 6-digit PIN Code">
+<button id="pinBtn" onclick="searchPin()">Search PIN Code</button>
+</section>
 
-    <input id="searchInput" type="text"
-      placeholder="Example: 500001 or Hyderabad">
+<section class="panel">
+<h2>Search by Village or Post Office</h2>
+<label for="state">Select State</label>
+<select id="state" onchange="loadDistricts()">
+<option value="">Loading states...</option>
+</select>
 
-    <button id="searchBtn" onclick="searchPIN()">Search</button>
-    <div id="message"></div>
-  </div>
+<label for="district">Select District</label>
+<select id="district" disabled>
+<option value="">Select state first</option>
+</select>
 
-  <div id="results"></div>
-</div>
+<input id="officeName" type="text" placeholder="Enter village or post office name">
+<button id="nameBtn" onclick="searchName()">Search Name</button>
+<p class="small">Choose state and district before searching by name.</p>
+</section>
 
-<footer>
-  India PIN Finder | Postal information for India
-</footer>
+<div id="message" aria-live="polite"></div>
+<div id="results"></div>
+</main>
+
+<footer>India PIN Finder | Postal information for India</footer>
 
 <script>
-async function searchPIN(){
-  const input=document.getElementById("searchInput");
-  const message=document.getElementById("message");
-  const results=document.getElementById("results");
-  const button=document.getElementById("searchBtn");
-  const query=input.value.trim();
+const BASE="https://aniket-thapa.github.io/india-pincode-api";
+const stateBox=document.getElementById("state");
+const districtBox=document.getElementById("district");
+const message=document.getElementById("message");
+const results=document.getElementById("results");
 
-  results.innerHTML="";
-
-  if(!query){
-    message.textContent="Please enter a PIN code or place name.";
-    return;
-  }
-
-  if(/^\d+$/.test(query) && !/^\d{6}$/.test(query)){
-    message.textContent="Please enter a valid 6-digit PIN code.";
-    return;
-  }
-
-  const isPIN=/^\d{6}$/.test(query);
-  const url=isPIN
-    ? "https://api.postalpincode.in/pincode/"+query
-    : "https://api.postalpincode.in/postoffice/"+encodeURIComponent(query);
-
-  button.disabled=true;
-  message.textContent="Searching... Please wait.";
-
-  try{
-    const response=await fetch(url);
-    if(!response.ok) throw new Error("Network error");
-
-    const data=await response.json();
-    const offices=data[0]?.PostOffice;
-
-    if(data[0]?.Status!=="Success" || !offices || offices.length===0){
-      message.textContent="No results found. Please check your search.";
-      return;
-    }
-
-    message.textContent=offices.length+" post office(s) found.";
-
-    offices.forEach(office=>{
-      const card=document.createElement("div");
-      card.className="result";
-
-      const title=document.createElement("h3");
-      title.textContent=office.Name || "Post Office";
-      card.appendChild(title);
-
-      const fields=[
-        ["PIN Code",office.Pincode],
-        ["District",office.District],
-        ["State",office.State],
-        ["Post Office Type",office.BranchType],
-        ["Delivery Status",office.DeliveryStatus],
-        ["Division",office.Division],
-        ["Region",office.Region],
-        ["Circle",office.Circle]
-      ];
-
-      fields.forEach(([label,value])=>{
-        if(value){
-          const p=document.createElement("p");
-          p.textContent=label+": "+value;
-          card.appendChild(p);
-        }
-      });
-
-      results.appendChild(card);
-    });
-
-  }catch(error){
-    message.textContent="Unable to connect. Please try again later.";
-  }finally{
-    button.disabled=false;
-  }
+function slug(text){
+ return text.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
 }
 
-document.getElementById("searchInput").addEventListener("keydown",function(event){
-  if(event.key==="Enter") searchPIN();
-});
-</script>
+async function getData(url){
+ const response=await fetch(url);
+ if(!response.ok) throw new Error("Data not available");
+ return await response.json();
+}
 
+async function loadStates(){
+ try{
+  const states=await getData(BASE+"/states.json");
+  stateBox.innerHTML='<option value="">Select State</option>';
+  states.forEach(s=>{
+   const option=document.createElement("option");
+   option.value=s.slug;
+   option.textContent=s.name;
+   stateBox.appendChild(option);
+  });
+ }catch(e){
+  stateBox.innerHTML='<option value="">Could not load states</option>';
+  message.textContent="Could not load state list. Please refresh and try again.";
+ }
+}
+
+async function loadDistricts(){
+ districtBox.disabled=true;
+ districtBox.innerHTML='<option value="">Loading districts...</option>';
+ results.innerHTML="";
+ const state=stateBox.value;
+ if(!state){
+  districtBox.innerHTML='<option value="">Select state first</option>';
+  return;
+ }
+ try{
+  const data=await getData(BASE+"/states/"+encodeURIComponent(state)+".json");
+  districtBox.innerHTML='<option value="">Select District</option>';
+  data.districts.forEach(d=>{
+   const option=document.createElement("option");
+   option.value=d.slug;
+   option.textContent=d.name;
+   districtBox.appendChild(option);
+  });
+  districtBox.disabled=false;
+ }catch(e){
+  districtBox.innerHTML='<option value="">Could not load districts</option>';
+  message.textContent="Could not load districts. Please try again.";
+ }
+}
+
+function showOffices(offices,state,district){
+ results.innerHTML="";
+ if(!Array.isArray(offices)||offices.length===0){
+  message.textContent="No matching post offices found.";
+  return;
+ }
+ message.textContent=offices.length+" result(s) found.";
+ offices.forEach(o=>{
+  const card=document.createElement("div");
+  card.className="result";
+  const title=document.createElement("h3");
+  title.textContent=o.officeName||"Post Office";
+  card.appendChild(title);
+  const fields=[
+   ["PIN Code",o.pincode],
+   ["District",o.districtName||district],
+   ["State",o.stateName||state],
+   ["Office Type",o.officeType],
+   ["Delivery Status",o.deliveryStatus],
+   ["Division",o.divisionName],
+   ["Region",o.regionName],
+   ["Postal Circle",o.circleName]
+  ];
+  fields.forEach(([label,value])=>{
+   if(value){
+    const p=document.createElement("p");
+    p.textContent=label+": "+value;
+    card.appendChild(p);
+   }
+  });
+  results.appendChild(card);
+ });
+}
+
+async function searchPin(){
+ const pin=document.getElementById("pin").value.trim();
+ results.innerHTML="";
+ if(!/^\d{6}$/.test(pin)){
+  message.textContent="Please enter a valid 6-digit PIN code.";
+  return;
+ }
+ const btn=document.getElementById("pinBtn");
+ btn.disabled=true;
+ message.textContent="Searching. Please wait...";
+ try{
+  const data=await getData(BASE+"/pincodes/"+pin+".json");
+  showOffices(data.offices,data.state,data.district);
+ }catch(e){
+  message.textContent="PIN code not found or connection problem. Please try again.";
+ }finally{
+  btn.disabled=false;
+ }
+}
+
+async function searchName(){
+ const state=stateBox.value;
+ const district=districtBox.value;
+ const name=document.getElementById("officeName").value.trim().toLowerCase();
+ results.innerHTML="";
+ if(!state||!district){
+  message.textContent="Please select state and district.";
+  return;
+ }
+ if(!name){
+  message.textContent="Please enter a village or post office name.";
+  return;
+ }
+ const btn=document.getElementById("nameBtn");
+ btn.disabled=true;
+ message.textContent="Searching district post offices...";
+ try{
+  const data=await getData(BASE+"/districts/"+encodeURIComponent(state)+"/"+encodeURIComponent(district)+".json");
+  const matches=data.offices.filter(o=>
+   (o.officeName||"").toLowerCase().includes(name)
+  );
+  showOffices(matches,data.state,data.district);
+ }catch(e){
+  message.textContent="Could not load post offices. Please try again.";
+ }finally{
+  btn.disabled=false;
+ }
+}
+
+loadStates();
+</script>
 </body>
 </html>
