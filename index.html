@@ -175,24 +175,29 @@ async function searchName(){
  const state=stateBox.value;
  const district=districtBox.value;
  const name=document.getElementById("officeName").value.trim().toLowerCase();
+
  results.innerHTML="";
+
  if(!state||!district){
   message.textContent="Please select state and district.";
   return;
  }
- if(!name){
-  message.textContent="Please enter a village or post office name.";
-  return;
- }
+
  const btn=document.getElementById("nameBtn");
  btn.disabled=true;
- message.textContent="Searching district post offices...";
+ message.textContent="Loading district post offices...";
+
  try{
   const data=await getData(BASE+"/districts/"+encodeURIComponent(state)+"/"+encodeURIComponent(district)+".json");
-  const matches=data.offices.filter(o=>
-   (o.officeName||"").toLowerCase().includes(name)
-  );
+
+  const offices=data.offices||[];
+
+  const matches=name
+   ? offices.filter(o=>(o.officeName||"").toLowerCase().includes(name))
+   : offices;
+
   showOffices(matches,data.state,data.district);
+
  }catch(e){
   message.textContent="Could not load post offices. Please try again.";
  }finally{
