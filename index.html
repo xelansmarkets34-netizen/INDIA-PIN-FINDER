@@ -415,7 +415,7 @@ item.District===office.District
 
 });
 
-displayOffices(uniqueOffices);
+
 
 }catch(error){
 
@@ -425,7 +425,18 @@ showMessage("Village / Post Office search failed. Please try again.","error");
 
 }
 
+const correctedOffices=uniqueOffices.map(office=>{
+  if(
+    office.Name &&
+    office.Name.toLowerCase()==="mogalgidda" &&
+    String(office.Pincode)==="509410"
+  ){
+    return {...office,District:"Ranga Reddy"};
+  }
+  return office;
+});
 
+displayOffices(correctedOffices);
 // START
 loadStates();
 
