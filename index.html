@@ -763,7 +763,18 @@ async function searchPlace() {
 
         });
 
-        displayOffices(uniqueOffices);
+        const correctedOffices=uniqueOffices.map(office=>{
+  if(
+    office.Name &&
+    office.Name.toLowerCase()==="mogalgidda" &&
+    String(office.Pincode)==="509410"
+  ){
+    return {...office,District:"Ranga Reddy"};
+  }
+  return office;
+});
+
+displayOffices(correctedOffices);
 
     } catch (error) {
 
