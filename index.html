@@ -4,1480 +4,432 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="google-site-verification" content="jTyy9FWjoaD4cGPLoeXuiQX8GCvgGhcdhOi8RfeJ0bw">
 
-<!-- Google Site Verification -->
-<meta name="google-site-verification" content="jTyy9FWjoaD4cGPLoeXuiQX8GCvgGhcdhOi8RfeJ0bw" />
-
-<!-- SEO Meta Tags for Google Indexing -->
-<title>India PIN Finder - Search Indian Postal PIN Codes, Post Offices & Districts</title>
-<meta name="description" content="Find accurate Indian postal PIN codes, post office details, delivery status, districts, and states across India. Search easily by 6-digit PIN code, State/District, or Village name.">
-<meta name="keywords" content="India PIN Code, Indian Postal Code, Post Office Finder, Search PIN Code by Village, State District PIN Code, Postal Index Number India">
-<meta name="robots" content="index, follow">
-<link rel="canonical" href="https://github.io" />
-
-<!-- Open Graph / Social Media Meta Tags -->
-<meta property="og:title" content="India PIN Finder - Search Indian PIN Codes & Post Offices">
-<meta property="og:description" content="Search over 1,55,000+ Indian post offices by PIN code, state, district, or village name instantly.">
-<meta property="og:url" content="https://github.io">
-<meta property="og:type" content="website">
-
-<!-- Structured Data (Schema.org) for Google Search -->
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "WebApplication",
-  "name": "India PIN Finder",
-  "url": "https://github.io",
-  "description": "Online tool to find Indian postal PIN codes, post offices, states, and districts.",
-  "applicationCategory": "UtilitiesApplication",
-  "operatingSystem": "All"
-}
-</script>
+<title>India PIN Finder</title>
 
 <style>
-* {
-    box-sizing: border-box;
-}
-
-body {
-    margin: 0;
-    font-family: Arial, sans-serif;
-    background: #f1f5f9;
-    color: #1e293b;
-}
-
-header {
-    background: #075985;
-    color: white;
-    text-align: center;
-    padding: 25px 12px;
-}
-
-header h1 {
-    margin: 0 0 8px;
-    font-size: 27px;
-}
-
-header p {
-    margin: 0;
-    font-size: 15px;
-}
-
-main {
-    width: 94%;
-    max-width: 750px;
-    margin: 22px auto;
-}
-
-.panel {
-    background: white;
-    padding: 20px;
-    margin-bottom: 18px;
-    border-radius: 12px;
-    box-shadow: 0 2px 9px rgba(0,0,0,0.08);
-}
-
-.panel h2 {
-    color: #075985;
-    font-size: 20px;
-    margin: 0 0 15px;
-}
-
-label {
-    display: block;
-    font-weight: bold;
-    margin: 12px 0 7px;
-}
-
-input, select {
-    width: 100%;
-    padding: 13px;
-    border: 1px solid #cbd5e1;
-    border-radius: 7px;
-    font-size: 16px;
-    background: white;
-    color: #1e293b;
-}
-
-input:focus, select:focus {
-    outline: none;
-    border-color: #0284c7;
-}
-
-button {
-    width: 100%;
-    padding: 13px;
-    margin-top: 12px;
-    border: none;
-    border-radius: 7px;
-    background: #0284c7;
-    color: white;
-    font-size: 16px;
-    font-weight: bold;
-    cursor: pointer;
-}
-
-button:hover {
-    background: #0369a1;
-}
-
-button:disabled {
-    background: #94a3b8;
-    cursor: not-allowed;
-}
-
-#message {
-    padding: 12px;
-    margin: 15px 0;
-    border-radius: 7px;
-    display: none;
-    line-height: 1.5;
-}
-
-.result-card {
-    background: #f8fafc;
-    border: 1px solid #dbeafe;
-    border-left: 5px solid #0284c7;
-    padding: 14px;
-    border-radius: 8px;
-    margin: 12px 0;
-    line-height: 1.8;
-    overflow-wrap: anywhere;
-}
-
-.result-title {
-    font-weight: bold;
-    font-size: 17px;
-    color: #075985;
-    margin-bottom: 8px;
-}
-
-.seo-content {
-    background: white;
-    padding: 22px;
-    border-radius: 12px;
-    margin-bottom: 18px;
-    line-height: 1.7;
-    box-shadow: 0 2px 9px rgba(0,0,0,0.06);
-}
-
-.seo-content h2 {
-    color: #075985;
-    font-size: 20px;
-    margin-top: 0;
-}
-
-.seo-content h3 {
-    color: #0369a1;
-    font-size: 17px;
-    margin-top: 18px;
-}
-
-.seo-content ul {
-    padding-left: 20px;
-}
-
-.seo-content li {
-    margin-bottom: 8px;
-}
-
-table {
-    width: 100%;
-    border-collapse: collapse;
-    margin-top: 12px;
-    font-size: 15px;
-}
-
-th, td {
-    border: 1px solid #cbd5e1;
-    padding: 10px;
-    text-align: left;
-}
-
-th {
-    background: #e0f2fe;
-    color: #075985;
-}
-
-.faq-item {
-    margin-bottom: 14px;
-    border-bottom: 1px solid #e2e8f0;
-    padding-bottom: 10px;
-}
-
-.faq-item:last-child {
-    border-bottom: none;
-}
-
-.faq-q {
-    font-weight: bold;
-    color: #0f172a;
-    margin-bottom: 4px;
-}
-
-footer {
-    background: #0f172a;
-    color: white;
-    text-align: center;
-    padding: 22px 10px;
-    margin-top: 30px;
-    line-height: 2;
-}
-
-footer a {
-    color: #7dd3fc;
-    text-decoration: none;
-    margin: 0 7px;
-}
-
-footer a:hover {
-    text-decoration: underline;
-}
-
-@media (max-width: 480px) {
-    header h1 {
-        font-size: 23px;
-    }
-
-    .panel, .seo-content {
-        padding: 16px;
-    }
-}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f1f5f9;color:#1e293b}
+header{background:#075985;color:white;text-align:center;padding:25px 12px}
+header h1{margin:0 0 8px;font-size:27px}
+header p{margin:0}
+main{width:94%;max-width:750px;margin:22px auto}
+.panel,.about{background:white;padding:20px;margin-bottom:18px;border-radius:12px;box-shadow:0 2px 9px #00000012}
+.panel h2,.about h2{color:#075985;font-size:20px;margin:0 0 15px}
+label{display:block;font-weight:bold;margin:12px 0 7px}
+input,select{width:100%;padding:13px;border:1px solid #cbd5e1;border-radius:7px;font-size:16px;background:white;color:#1e293b}
+input:focus,select:focus{outline:none;border-color:#0284c7}
+button{width:100%;padding:13px;margin-top:12px;border:0;border-radius:7px;background:#0284c7;color:white;font-size:16px;font-weight:bold;cursor:pointer}
+button:disabled{background:#94a3b8;cursor:not-allowed}
+#message{padding:12px;margin:15px 0;border-radius:7px;display:none;line-height:1.5}
+.result-card{background:#f8fafc;border:1px solid #dbeafe;border-left:5px solid #0284c7;padding:14px;border-radius:8px;margin:12px 0;line-height:1.8;overflow-wrap:anywhere}
+.result-title{font-weight:bold;font-size:17px;color:#075985;margin-bottom:8px}
+.about{line-height:1.7}
+footer{background:#0f172a;color:white;text-align:center;padding:22px 10px;margin-top:30px;line-height:2}
+footer a{color:#7dd3fc;text-decoration:none;margin:0 7px}
+@media(max-width:480px){header h1{font-size:23px}.panel,.about{padding:16px}}
 </style>
 </head>
 
 <body>
 
 <header>
-    <h1>🇮🇳 India PIN Finder</h1>
-    <p>Find Indian PIN Codes, Post Offices, States & Districts Instantly</p>
+<h1>🇮🇳 India PIN Finder</h1>
+<p>Find Indian PIN Codes and Post Offices</p>
 </header>
 
 <main>
 
-    <!-- 1. PIN CODE SEARCH -->
-    <section class="panel">
+<!-- 1. PIN CODE SEARCH -->
+<section class="panel">
+<h2>1. Search by PIN Code</h2>
 
-        <h2>1. Search by PIN Code</h2>
+<label for="pinInput">Enter 6-digit PIN Code</label>
+<input id="pinInput" type="text" inputmode="numeric" maxlength="6" placeholder="Enter PIN Code">
 
-        <label for="pinInput">Enter 6-digit PIN Code</label>
-
-        <input
-            id="pinInput"
-            type="text"
-            inputmode="numeric"
-            maxlength="6"
-            placeholder="e.g., 500001 or 110001"
-        >
-
-        <button onclick="searchPin()">
-            Search PIN Code
-        </button>
-
-    </section>
+<button onclick="searchPin()">Search PIN Code</button>
+</section>
 
 
-    <!-- 2. STATE AND DISTRICT SEARCH -->
-    <section class="panel">
+<!-- 2. STATE AND DISTRICT SEARCH -->
+<section class="panel">
+<h2>2. Search by State and District</h2>
 
-        <h2>2. Search by State and District</h2>
+<label for="stateSelect">Select State</label>
+<select id="stateSelect" onchange="loadDistricts()">
+<option value="">Loading States...</option>
+</select>
 
-        <label for="stateSelect">Select State</label>
+<label for="districtSelect">Select District</label>
+<select id="districtSelect" disabled>
+<option value="">First Select State</option>
+</select>
 
-        <select id="stateSelect" onchange="loadDistricts()">
-            <option value="">Loading States...</option>
-        </select>
-
-        <label for="districtSelect">Select District</label>
-
-        <select id="districtSelect" disabled>
-            <option value="">First Select State</option>
-        </select>
-
-        <button id="stateDistrictBtn"
-                onclick="searchDistrict()"
-                disabled>
-            Search State & District
-        </button>
-
-    </section>
+<button id="stateDistrictBtn" onclick="searchDistrict()" disabled>
+Search State & District
+</button>
+</section>
 
 
-    <!-- 3. VILLAGE / POST OFFICE SEARCH -->
-    <section class="panel">
+<!-- 3. VILLAGE / POST OFFICE SEARCH - LAST -->
+<section class="panel">
+<h2>3. Search by Village or Post Office</h2>
 
-        <h2>3. Search by Village or Post Office</h2>
+<label for="placeInput">Enter Village Name or Post Office Name</label>
+<input id="placeInput" type="text" placeholder="Enter Village or Post Office Name">
 
-        <label for="placeInput">
-            Enter Village Name or Post Office Name
-        </label>
-
-        <input
-            id="placeInput"
-            type="text"
-            placeholder="e.g., Hyderabad, Madhapur, Connaught Place"
-        >
-
-        <button onclick="searchPlace()">
-            Search
-        </button>
-
-    </section>
+<button onclick="searchPlace()">Search</button>
+</section>
 
 
-    <!-- MESSAGE AND RESULTS -->
-    <div id="message"></div>
-
-    <div id="results"></div>
+<div id="message"></div>
+<div id="results"></div>
 
 
-    <!-- SEO CONTENT: ABOUT & HOW PIN CODES WORK -->
-    <section class="seo-content">
+<!-- ABOUT -->
+<section class="about">
+<h2>About India PIN Finder</h2>
+<p>
+India PIN Finder helps users search Indian postal PIN Codes,
+States, Districts, Villages and Post Offices.
+Select a State and District or search using a PIN Code,
+Village name or Post Office name.
+</p>
+</section>
 
-        <h2>About India PIN Finder</h2>
+</main>
 
-        <p>
-            <strong>India PIN Finder</strong> is a fast, free, and reliable online directory designed to help you find accurate Indian Postal Index Numbers (PIN Codes) and post office details across all 36 States and Union Territories of India. Whether you are sending a courier, filling out an official address form, or verifying a location, our database covers over 1,55,000+ post offices including Head Offices (HO), Sub Offices (SO), and Branch Offices (BO).
-        </p>
+<footer>
+<div>
+<a href="index.html">Home</a>
+<a href="about.html">About</a>
+<a href="contact.html">Contact</a>
+<a href="privacy.html">Privacy Policy</a>
+</div>
+<p>© 2026 India PIN Finder. All Rights Reserved.</p>
+</footer>
 
-        <h3>How Does the Indian PIN Code System Work?</h3>
-        <p>
-            Introduced by India Post on August 15, 1972, a PIN Code is a 6-digit number used to identify specific geographical regions and sorting districts:
-        </p>
-        <ul>
-            <li><strong>First Digit:</strong> Represents the postal zone in India (1 to 8 for geographical regions, and 9 for the Army Postal Service).</li>
-            <li><strong>Second Digit:</strong> Indicates the sub-zone or state postal circle.</li>
-            <li><strong>Third Digit:</strong> Represents the specific sorting district within that state.</li>
-            <li><strong>Last Three Digits:</strong> Identify the exact individual delivery post office within the district.</li>
-        </ul>
 
-        <h3>Postal Zones in India</h3>
-        <ul>
-            <li><strong>Zone 1:</strong> Delhi, Haryana, Punjab, Himachal Pradesh, Jammu & Kashmir, Ladakh, Chandigarh</li>
-            <li><strong>Zone 2:</strong> Uttar Pradesh, Uttarakhand</li>
-            <li><strong>Zone 3:</strong> Rajasthan, Gujarat, Daman & Diu, Dadra & Nagar Haveli</li>
-            <li><strong>Zone 4:</strong> Maharashtra, Goa, Madhya Pradesh, Chhattisgarh</li>
-            <li><strong>Zone 5:</strong> Telangana, Andhra Pradesh, Karnataka</li>
-            <li><strong>Zone 6:</strong> Tamil Nadu, Kerala, Puducherry, Lakshadweep</li>
-            <li><strong>Zone 7:</strong> West Bengal, Odisha, Assam, Arunachal Pradesh, Manipur, Meghalaya, Mizoram, Nagaland, Tripura, Sikkim, Andaman & Nicobar Islands</li>
-            <li><strong>Zone 8:</strong> Bihar, Jharkhand</li>
-        </ul>
+<script>
 
-    </section>
+const BASE="https://aniket-thapa.github.io/india-pincode-api";
 
-    <!-- POPULAR CITIES PIN CODE TABLE (STATIC HTML FOR GOOGLE INDEXING) -->
-    <section class="seo-content">
-        <h2>Popular Indian Cities & General Post Office (GPO) PIN Codes</h2>
-        <p>Quick reference list of major metropolitan cities and state capitals in India:</p>
-        <table>
-            <thead>
-                <tr>
-                    <th>City / Capital</th>
-                    <th>State / UT</th>
-                    <th>Main PIN Code</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td>New Delhi (GPO)</td>
-                    <td>Delhi</td>
-                    <td>110001</td>
-                </tr>
-                <tr>
-                    <td>Mumbai (GPO)</td>
-                    <td>Maharashtra</td>
-                    <td>400001</td>
-                </tr>
-                <tr>
-                    <td>Hyderabad (GPO)</td>
-                    <td>Telangana</td>
-Use code with caution.
-500001
-Bengaluru (GPO)
-Karnataka560001Chennai (GPO)
-Tamil Nadu600001Kolkata (GPO)
-West Bengal700001Amaravati / Vijayawada
-Andhra Pradesh520001Jaipur (GPO)
-Rajasthan302001Frequently Asked Questions (FAQ)
-1. How can I find my area's PIN code on India PIN Finder?
-You can search in three ways: enter a 6-digit PIN code directly, select your State and District from the dropdown menu, or type your village or post office name in the third search box.
-2. Can multiple villages share the same PIN code?
-Yes, in rural and semi-urban areas, a single Sub Post Office (SO) often serves multiple nearby Branch Post Offices (BO) and villages under the same 6-digit PIN code.
-3. What do HO, SO, and BO mean in post office results?
-HO stands for Head Office (main post office in a district), SO stands for Sub Office, and BO stands for Branch Office (usually located in villages).
-4. Is the postal data on this website official?
-Yes, the PIN code and post office records are sourced from the official Department of Posts (India Post) public datasets.
-Home
-About
-Contact
-Privacy Policy
-© 2026 India PIN Finder. All Rights Reserved.
-// API ADDRESS
-const BASE =
-"https://aniket-thapa.github.io/india-pincode-api";
-// ELEMENTS
-const stateSelect =
-document.getElementById("stateSelect");
-const districtSelect =
-document.getElementById("districtSelect");
-const stateDistrictBtn =
-document.getElementById("stateDistrictBtn");
-const messageBox =
-document.getElementById("message");
-const resultsBox =
-document.getElementById("results");
-// MESSAGE DISPLAY
-function showMessage(message, type = "info") {
-messageBox.style.display = "block";
-messageBox.textContent = message;
-if (type === "error") {
-messageBox.style.background = "#fee2e2";
-messageBox.style.color = "#991b1b";
-} else if (type === "success") {
-messageBox.style.background = "#dcfce7";
-messageBox.style.color = "#166534";
-} else {
-messageBox.style.background = "#e0f2fe";
-messageBox.style.color = "#075985";
+const stateSelect=document.getElementById("stateSelect");
+const districtSelect=document.getElementById("districtSelect");
+const searchButton=document.getElementById("stateDistrictBtn");
+const messageBox=document.getElementById("message");
+const resultsBox=document.getElementById("results");
+
+function showMessage(message,type="info"){
+messageBox.style.display="block";
+messageBox.textContent=message;
+
+if(type==="error"){
+messageBox.style.background="#fee2e2";
+messageBox.style.color="#991b1b";
+}else if(type==="success"){
+messageBox.style.background="#dcfce7";
+messageBox.style.color="#166534";
+}else{
+messageBox.style.background="#e0f2fe";
+messageBox.style.color="#075985";
 }
 }
-// CLEAR RESULTS
-function clearResults() {
-resultsBox.innerHTML = "";
+
+function clearResults(){
+resultsBox.innerHTML="";
 }
-// SAFE TEXT
-function escapeHTML(value) {
-return String(value ?? "").replace(/[&<>"']/g, function(char) {
+
+function escapeHTML(value){
+return String(value??"").replace(/[&<>"']/g,function(char){
 return {
-"&": "&",
-"<": "<",
-">": ">",
-'"': """,
-"'": "'"
+"&":"&amp;",
+"<":"&lt;",
+">":"&gt;",
+'"':"&quot;",
+"'":"&#039;"
 }[char];
 });
 }
-// FETCH JSON DATA
-async function getJSON(url) {
-const response = await fetch(url);
-if (!response.ok) {
-throw new Error("Data could not be loaded.");
+
+async function getJSON(url){
+const response=await fetch(url);
+
+if(!response.ok){
+throw new Error("Data could not be loaded");
 }
+
 return await response.json();
 }
-// LOAD ALL STATES WHEN WEBSITE OPENS
-async function loadStates() {
-stateSelect.innerHTML =
-'Loading States...';
-try {
-const states = await getJSON(BASE + "/states.json");
-stateSelect.innerHTML =
-'Select State';
-states.forEach(state => {
-const option = document.createElement("option");
-option.value = state.slug;
-option.textContent = state.name;
+
+
+// LOAD ALL STATES
+async function loadStates(){
+
+try{
+const states=await getJSON(BASE+"/states.json");
+
+if(!Array.isArray(states)){
+throw new Error("Invalid state data");
+}
+
+stateSelect.innerHTML='<option value="">Select State</option>';
+
+states.forEach(state=>{
+const option=document.createElement("option");
+option.value=state.slug;
+option.textContent=state.name;
 stateSelect.appendChild(option);
 });
-showMessage(
-"All States and Union Territories loaded. Please select a State."
-);
-} catch (error) {
-stateSelect.innerHTML =
-'Unable to load States';
-showMessage(
-"State list could not be loaded. Please refresh the website.",
-"error"
-);
+
+}catch(error){
+stateSelect.innerHTML='<option value="">Unable to load States</option>';
+showMessage("State list could not be loaded. Please refresh the page.","error");
 }
 }
-// LOAD DISTRICTS AFTER STATE SELECTION
-async function loadDistricts() {
+
+
+// LOAD DISTRICTS WHEN STATE IS SELECTED
+async function loadDistricts(){
+
 clearResults();
-districtSelect.innerHTML =
-'Loading Districts...';
-districtSelect.disabled = true;
-stateDistrictBtn.disabled = true;
-const stateSlug = stateSelect.value;
-if (!stateSlug) {
-districtSelect.innerHTML =
-'First Select State';
+
+const stateSlug=stateSelect.value;
+
+districtSelect.disabled=true;
+searchButton.disabled=true;
+
+districtSelect.innerHTML='<option value="">Loading Districts...</option>';
+
+if(!stateSlug){
+districtSelect.innerHTML='<option value="">First Select State</option>';
 return;
 }
-showMessage("Loading districts. Please wait...");
-try {
-const data = await getJSON(
-BASE + "/states/" + encodeURIComponent(stateSlug) + ".json"
+
+showMessage("Loading districts...");
+
+try{
+
+const data=await getJSON(
+BASE+"/states/"+encodeURIComponent(stateSlug)+".json"
 );
-districtSelect.innerHTML =
-'Select District';
-data.districts.forEach(district => {
-const option = document.createElement("option");
-option.value = district.slug;
-option.textContent = district.name;
+
+if(!Array.isArray(data.districts)){
+throw new Error("District data unavailable");
+}
+
+districtSelect.innerHTML='<option value="">Select District</option>';
+
+data.districts.forEach(district=>{
+const option=document.createElement("option");
+option.value=district.slug;
+option.textContent=district.name;
 districtSelect.appendChild(option);
 });
-districtSelect.disabled = false;
+
+districtSelect.disabled=false;
+
 showMessage(
-data.districts.length +
-" districts loaded for " + data.name +
-". Please select a District.",
+data.districts.length+" districts loaded for "+data.name+". Select a District.",
 "success"
 );
-} catch (error) {
-districtSelect.innerHTML =
-'Districts could not be loaded';
-showMessage(
-"District list could not be loaded. Please try again.",
-"error"
+
+}catch(error){
+
+districtSelect.innerHTML='<option value="">Unable to load Districts</option>';
+
+showMessage("District list could not be loaded. Please try again.","error");
+
+}
+}
+
+
+// ENABLE ONE SEARCH BUTTON
+districtSelect.addEventListener("change",function(){
+
+searchButton.disabled=!(
+stateSelect.value && districtSelect.value
 );
-}
-}
-// ENABLE SEARCH WHEN BOTH ARE SELECTED
-districtSelect.addEventListener("change", function() {
-stateDistrictBtn.disabled =
-!(stateSelect.value && districtSelect.value);
+
 });
-// DISPLAY POST OFFICE RESULTS
-function displayOffices(offices, state, district, defaultPin = "") {
+
+
+// DISPLAY RESULTS
+function displayOffices(offices,state,district,defaultPin=""){
+
 clearResults();
-if (!offices || offices.length === 0) {
-showMessage("No matching postal records found.", "error");
+
+if(!Array.isArray(offices)||offices.length===0){
+showMessage("No matching postal records found.","error");
 return;
 }
-showMessage(
-offices.length + " result(s) found.",
-"success"
-);
-offices.forEach(office => {
-const name =
-office.officeName ||
-office.Name ||
-"Not available";
-const pin =
-office.pincode ||
-office.Pincode ||
-defaultPin ||
-"Not available";
-const officeState =
-state ||
-office.State ||
-"Not available";
-const officeDistrict =
-district ||
-office.District ||
-"Not available";
-const officeType =
-office.officeType ||
-office.BranchType ||
-"Not available";
-const delivery =
-office.deliveryStatus ||
-office.DeliveryStatus ||
-"Not available";
-const card = document.createElement("div");
-card.className = "result-card";
-card.innerHTML = `
-${escapeHTML(name)}
-State:
-${escapeHTML(officeState)}
 
-District:
-${escapeHTML(officeDistrict)}
+showMessage(offices.length+" result(s) found.","success");
 
-Village / Post Office:
-${escapeHTML(name)}
+offices.forEach(office=>{
 
-PIN Code:
-${escapeHTML(pin)}
+const name=office.officeName||office.Name||"Not available";
 
-Office Type:
-${escapeHTML(officeType)}
+const pin=office.pincode||office.Pincode||defaultPin||"Not available";
 
-Delivery Status:
-${escapeHTML(delivery)}
+const officeState=state||office.stateName||office.State||"Not available";
+
+const officeDistrict=district||office.districtName||office.District||"Not available";
+
+const officeType=office.officeType||office.BranchType||"Not available";
+
+const delivery=office.deliveryStatus||office.DeliveryStatus||"Not available";
+
+const card=document.createElement("div");
+card.className="result-card";
+
+card.innerHTML=`
+<div class="result-title">${escapeHTML(name)}</div>
+<strong>State:</strong> ${escapeHTML(officeState)}<br>
+<strong>District:</strong> ${escapeHTML(officeDistrict)}<br>
+<strong>Village / Post Office:</strong> ${escapeHTML(name)}<br>
+<strong>PIN Code:</strong> ${escapeHTML(pin)}<br>
+<strong>Office Type:</strong> ${escapeHTML(officeType)}<br>
+<strong>Delivery Status:</strong> ${escapeHTML(delivery)}
 `;
+
 resultsBox.appendChild(card);
+
 });
+
 }
-// 1. SEARCH BY PIN CODE
-async function searchPin() {
-const pin =
-document.getElementById("pinInput").value.trim();
+
+
+// 1. PIN CODE SEARCH
+async function searchPin(){
+
+const pin=document.getElementById("pinInput").value.trim();
+
 clearResults();
-if (!/^[0-9]{6}$/.test(pin)) {
-showMessage(
-"Please enter a valid 6-digit PIN Code.",
-"error"
-);
+
+if(!/^[0-9]{6}$/.test(pin)){
+showMessage("Please enter a valid 6-digit PIN Code.","error");
 return;
 }
+
 showMessage("Searching PIN Code...");
-try {
-const data = await getJSON(
-BASE + "/pincodes/" + encodeURIComponent(pin) + ".json"
+
+try{
+
+const data=await getJSON(
+BASE+"/pincodes/"+encodeURIComponent(pin)+".json"
 );
-if (!data.offices || data.offices.length === 0) {
-showMessage(
-"No post offices found for this PIN Code.",
-"error"
-);
-return;
-}
-displayOffices(
-data.offices,
-data.state,
-data.district,
-pin
-);
-} catch (error) {
-showMessage(
-"PIN Code search failed. Please try again.",
-"error"
-);
+
+displayOffices(data.offices,data.state,data.district,pin);
+
+}catch(error){
+
+showMessage("PIN Code not found or data could not be loaded. Please try again.","error");
+
 }
 }
-// 2. SEARCH BY STATE AND DISTRICT
-async function searchDistrict() {
-const stateSlug = stateSelect.value;
-const districtSlug = districtSelect.value;
+
+
+// 2. STATE AND DISTRICT SEARCH
+async function searchDistrict(){
+
+const stateSlug=stateSelect.value;
+const districtSlug=districtSelect.value;
+
 clearResults();
-if (!stateSlug || !districtSlug) {
-showMessage(
-"Please select both State and District.",
-"error"
-);
+
+if(!stateSlug||!districtSlug){
+showMessage("Please select both State and District.","error");
 return;
 }
-showMessage("Loading Post Offices. Please wait...");
-stateDistrictBtn.disabled = true;
-try {
-const data = await getJSON(
-BASE + "/districts/" +
-encodeURIComponent(stateSlug) + "/" +
-encodeURIComponent(districtSlug) + ".json"
+
+showMessage("Loading Post Offices...");
+
+searchButton.disabled=true;
+
+try{
+
+const data=await getJSON(
+BASE+"/districts/"+
+encodeURIComponent(stateSlug)+"/"+
+encodeURIComponent(districtSlug)+".json"
 );
-displayOffices(
-data.offices,
-data.state,
-data.district
-);
-} catch (error) {
-showMessage(
-"District information could not be loaded. Please try again.",
-"error"
-);
-} finally {
-stateDistrictBtn.disabled = false;
+
+displayOffices(data.offices,data.state,data.district);
+
+}catch(error){
+
+showMessage("District information could not be loaded. Please try again.","error");
+
+}finally{
+
+searchButton.disabled=false;
+
 }
+
 }
-// 3. SEARCH BY VILLAGE OR POST OFFICE
-async function searchPlace() {
-const place =
-document.getElementById("placeInput").value.trim();
+
+
+// 3. VILLAGE OR POST OFFICE SEARCH
+async function searchPlace(){
+
+const place=document.getElementById("placeInput").value.trim();
+
 clearResults();
-if (place.length < 2) {
-showMessage(
-"Please enter at least 2 letters.",
-"error"
-);
+
+if(place.length<2){
+showMessage("Please enter at least 2 letters.","error");
 return;
 }
+
 showMessage("Searching Village / Post Office...");
-try {
-const data = await getJSON(
-"https://api.postalpincode.in/postoffice/" +
-encodeURIComponent(place)
+
+try{
+
+const data=await getJSON(
+"https://api.postalpincode.in/postoffice/"+encodeURIComponent(place)
 );
-if (
-!Array.isArray(data) ||
-!data[0] ||
-data[0].Status !== "Success" ||
-!data[0].PostOffice
-) {
-showMessage(
-"No matching Village or Post Office found.",
-"error"
-);
-return;
-}
-const offices = data[0].PostOffice;
-const uniqueOffices = offices.filter((office, index, array) => {
-return array.findIndex(item =>
-item.Name === office.Name &&
-item.Pincode === office.Pincode &&
-item.District === office.District
-) === index;
-});
-const correctedOffices=uniqueOffices.map(office=>{
+
 if(
-office.Name &&
-office.Name.toLowerCase()==="mogalgidda" &&
-String(office.Pincode)==="509410"
+!Array.isArray(data)||
+!data[0]||
+data[0].Status!=="Success"||
+!Array.isArray(data[0].PostOffice)
 ){
-return {...office,District:"Ranga Reddy"};
+
+showMessage("No matching Village or Post Office found.","error");
+return;
+
 }
-return office;
+
+const offices=data[0].PostOffice;
+
+const uniqueOffices=offices.filter((office,index,array)=>{
+
+return array.findIndex(item=>
+item.Name===office.Name&&
+item.Pincode===office.Pincode&&
+item.District===office.District
+)===index;
+
 });
-displayOffices(correctedOffices);
-} catch (error) {
-showMessage(
-"Village / Post Office search failed. Please try again.",
-"error"
-);
+
+displayOffices(uniqueOffices);
+
+}catch(error){
+
+showMessage("Village / Post Office search failed. Please try again.","error");
+
 }
+
 }
-// START WEBSITE
+
+
+// START
 loadStates();
 
-### ఈ కోడ్ అప్‌డేట్ చేసిన తర్వాత మీరు చేయవలసిన 2 పనులు:
-1. ఈ కోడ్‌ను GitHub లో Commit చేశాక **2 నిమిషాలు** ఆగండి (సైట్ అప్‌డేట్ అవ్వడానికి).
-2. ఆ తర్వాత **Google Search Console** లోకి వెళ్లి, పైభాగంలో ఉన్న సెర్చ్ బార్‌లో మీ URL (`https://xelansmarkets34-netizen.github.io/INDIA-PIN-FINDER/`) వేసి మళ్ళీ **"Request Indexing"** పై క్లిక్ చేయండి.
-
-<FollowUp>
-మీ GitHub రిపోజిటరీలో మిగిలిన సెటప్ కూడా పూర్తి చేయడానికి, మీకు ఈ క్రింది ఫైల్స్ కోడ్ అవసరమా:
-* గూగుల్ బాట్‌కు మార్గనిర్దేశం చేసే **`sitemap.xml` మరియు `robots.txt` ఫైల్స్ కోడ్**
-* ఫుటర్‌లో ఉన్న **`about.html`, `contact.html`, `privacy.html` పేజీల పూర్తి HTML కోడ్** (ఇవి లేకపోతే గూగుల్ 404 ఎర్రర్ చూపించే అవకాశం ఉంది)
-</FollowUp>
-
-html
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<!-- Google Site Verification -->
-<meta name="google-site-verification" content="jTyy9FWjoaD4cGPLoeXuiQX8GCvgGhcdhOi8RfeJ0bw" />
-
-<!-- SEO Meta Tags for Google Indexing -->
-<title>India PIN Finder - Search Indian Postal PIN Codes, Post Offices & Districts</title>
-<meta name="description" content="Find accurate Indian postal PIN codes, post office details, delivery status, districts, and states across India. Search easily by 6-digit PIN code, State/District, or Village name.">
-<meta name="keywords" content="India PIN Code, Indian Postal Code, Post Office Finder, Search PIN Code by Village, State District PIN Code, Postal Index Number India">
-<meta name="robots" content="index, follow">
-<link rel="canonical" href="https://github.io" />
-
-<!-- Open Graph / Social Media Meta Tags -->
-<meta property="og:title" content="India PIN Finder - Search Indian PIN Codes & Post Offices">
-<meta property="og:description" content="Search over 1,55,000+ Indian post offices by PIN code, state, district, or village name instantly.">
-<meta property="og:url" content="https://github.io">
-<meta property="og:type" content="website">
-
-<!-- Structured Data (Schema.org) for Google Search -->
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "WebApplication",
-  "name": "India PIN Finder",
-  "url": "https://github.io",
-  "description": "Online tool to find Indian postal PIN codes, post offices, states, and districts.",
-  "applicationCategory": "UtilitiesApplication",
-  "operatingSystem": "All"
-}
 </script>
 
-<style>
-* {
-    box-sizing: border-box;
-}
-
-body {
-    margin: 0;
-    font-family: Arial, sans-serif;
-    background: #f1f5f9;
-    color: #1e293b;
-}
-
-header {
-    background: #075985;
-    color: white;
-    text-align: center;
-    padding: 25px 12px;
-}
-
-header h1 {
-    margin: 0 0 8px;
-    font-size: 27px;
-}
-
-header p {
-    margin: 0;
-    font-size: 15px;
-}
-
-main {
-    width: 94%;
-    max-width: 750px;
-    margin: 22px auto;
-}
-
-.panel {
-    background: white;
-    padding: 20px;
-    margin-bottom: 18px;
-    border-radius: 12px;
-    box-shadow: 0 2px 9px rgba(0,0,0,0.08);
-}
-
-.panel h2 {
-    color: #075985;
-    font-size: 20px;
-    margin: 0 0 15px;
-}
-
-label {
-    display: block;
-    font-weight: bold;
-    margin: 12px 0 7px;
-}
-
-input, select {
-    width: 100%;
-    padding: 13px;
-    border: 1px solid #cbd5e1;
-    border-radius: 7px;
-    font-size: 16px;
-    background: white;
-    color: #1e293b;
-}
-
-input:focus, select:focus {
-    outline: none;
-    border-color: #0284c7;
-}
-
-button {
-    width: 100%;
-    padding: 13px;
-    margin-top: 12px;
-    border: none;
-    border-radius: 7px;
-    background: #0284c7;
-    color: white;
-    font-size: 16px;
-    font-weight: bold;
-    cursor: pointer;
-}
-
-button:hover {
-    background: #0369a1;
-}
-
-button:disabled {
-    background: #94a3b8;
-    cursor: not-allowed;
-}
-
-#message {
-    padding: 12px;
-    margin: 15px 0;
-    border-radius: 7px;
-    display: none;
-    line-height: 1.5;
-}
-
-.result-card {
-    background: #f8fafc;
-    border: 1px solid #dbeafe;
-    border-left: 5px solid #0284c7;
-    padding: 14px;
-    border-radius: 8px;
-    margin: 12px 0;
-    line-height: 1.8;
-    overflow-wrap: anywhere;
-}
-
-.result-title {
-    font-weight: bold;
-    font-size: 17px;
-    color: #075985;
-    margin-bottom: 8px;
-}
-
-.seo-content {
-    background: white;
-    padding: 22px;
-    border-radius: 12px;
-    margin-bottom: 18px;
-    line-height: 1.7;
-    box-shadow: 0 2px 9px rgba(0,0,0,0.06);
-}
-
-.seo-content h2 {
-    color: #075985;
-    font-size: 20px;
-    margin-top: 0;
-}
-
-.seo-content h3 {
-    color: #0369a1;
-    font-size: 17px;
-    margin-top: 18px;
-}
-
-.seo-content ul {
-    padding-left: 20px;
-}
-
-.seo-content li {
-    margin-bottom: 8px;
-}
-
-table {
-    width: 100%;
-    border-collapse: collapse;
-    margin-top: 12px;
-    font-size: 15px;
-}
-
-th, td {
-    border: 1px solid #cbd5e1;
-    padding: 10px;
-    text-align: left;
-}
-
-th {
-    background: #e0f2fe;
-    color: #075985;
-}
-
-.faq-item {
-    margin-bottom: 14px;
-    border-bottom: 1px solid #e2e8f0;
-    padding-bottom: 10px;
-}
-
-.faq-item:last-child {
-    border-bottom: none;
-}
-
-.faq-q {
-    font-weight: bold;
-    color: #0f172a;
-    margin-bottom: 4px;
-}
-
-footer {
-    background: #0f172a;
-    color: white;
-    text-align: center;
-    padding: 22px 10px;
-    margin-top: 30px;
-    line-height: 2;
-}
-
-footer a {
-    color: #7dd3fc;
-    text-decoration: none;
-    margin: 0 7px;
-}
-
-footer a:hover {
-    text-decoration: underline;
-}
-
-@media (max-width: 480px) {
-    header h1 {
-        font-size: 23px;
-    }
-
-    .panel, .seo-content {
-        padding: 16px;
-    }
-}
-</style>
-</head>
-
-<body>
-
-<header>
-    <h1>🇮🇳 India PIN Finder</h1>
-    <p>Find Indian PIN Codes, Post Offices, States & Districts Instantly</p>
-</header>
-
-<main>
-
-    <!-- 1. PIN CODE SEARCH -->
-    <section class="panel">
-
-        <h2>1. Search by PIN Code</h2>
-
-        <label for="pinInput">Enter 6-digit PIN Code</label>
-
-        <input
-            id="pinInput"
-            type="text"
-            inputmode="numeric"
-            maxlength="6"
-            placeholder="e.g., 500001 or 110001"
-        >
-
-        <button onclick="searchPin()">
-            Search PIN Code
-        </button>
-
-    </section>
-
-
-    <!-- 2. STATE AND DISTRICT SEARCH -->
-    <section class="panel">
-
-        <h2>2. Search by State and District</h2>
-
-        <label for="stateSelect">Select State</label>
-
-        <select id="stateSelect" onchange="loadDistricts()">
-            <option value="">Loading States...</option>
-        </select>
-
-        <label for="districtSelect">Select District</label>
-
-        <select id="districtSelect" disabled>
-            <option value="">First Select State</option>
-        </select>
-
-        <button id="stateDistrictBtn"
-                onclick="searchDistrict()"
-                disabled>
-            Search State & District
-        </button>
-
-    </section>
-
-
-    <!-- 3. VILLAGE / POST OFFICE SEARCH -->
-    <section class="panel">
-
-        <h2>3. Search by Village or Post Office</h2>
-
-        <label for="placeInput">
-            Enter Village Name or Post Office Name
-        </label>
-
-        <input
-            id="placeInput"
-            type="text"
-            placeholder="e.g., Hyderabad, Madhapur, Connaught Place"
-        >
-
-        <button onclick="searchPlace()">
-            Search
-        </button>
-
-    </section>
-
-
-    <!-- MESSAGE AND RESULTS -->
-    <div id="message"></div>
-
-    <div id="results"></div>
-
-
-    <!-- SEO CONTENT: ABOUT & HOW PIN CODES WORK -->
-    <section class="seo-content">
-
-        <h2>About India PIN Finder</h2>
-
-        <p>
-            <strong>India PIN Finder</strong> is a fast, free, and reliable online directory designed to help you find accurate Indian Postal Index Numbers (PIN Codes) and post office details across all 36 States and Union Territories of India. Whether you are sending a courier, filling out an official address form, or verifying a location, our database covers over 1,55,000+ post offices including Head Offices (HO), Sub Offices (SO), and Branch Offices (BO).
-        </p>
-
-        <h3>How Does the Indian PIN Code System Work?</h3>
-        <p>
-            Introduced by India Post on August 15, 1972, a PIN Code is a 6-digit number used to identify specific geographical regions and sorting districts:
-        </p>
-        <ul>
-            <li><strong>First Digit:</strong> Represents the postal zone in India (1 to 8 for geographical regions, and 9 for the Army Postal Service).</li>
-            <li><strong>Second Digit:</strong> Indicates the sub-zone or state postal circle.</li>
-            <li><strong>Third Digit:</strong> Represents the specific sorting district within that state.</li>
-            <li><strong>Last Three Digits:</strong> Identify the exact individual delivery post office within the district.</li>
-        </ul>
-
-        <h3>Postal Zones in India</h3>
-        <ul>
-            <li><strong>Zone 1:</strong> Delhi, Haryana, Punjab, Himachal Pradesh, Jammu & Kashmir, Ladakh, Chandigarh</li>
-            <li><strong>Zone 2:</strong> Uttar Pradesh, Uttarakhand</li>
-            <li><strong>Zone 3:</strong> Rajasthan, Gujarat, Daman & Diu, Dadra & Nagar Haveli</li>
-            <li><strong>Zone 4:</strong> Maharashtra, Goa, Madhya Pradesh, Chhattisgarh</li>
-            <li><strong>Zone 5:</strong> Telangana, Andhra Pradesh, Karnataka</li>
-            <li><strong>Zone 6:</strong> Tamil Nadu, Kerala, Puducherry, Lakshadweep</li>
-            <li><strong>Zone 7:</strong> West Bengal, Odisha, Assam, Arunachal Pradesh, Manipur, Meghalaya, Mizoram, Nagaland, Tripura, Sikkim, Andaman & Nicobar Islands</li>
-            <li><strong>Zone 8:</strong> Bihar, Jharkhand</li>
-        </ul>
-
-    </section>
-
-    <!-- POPULAR CITIES PIN CODE TABLE (STATIC HTML FOR GOOGLE INDEXING) -->
-    <section class="seo-content">
-        <h2>Popular Indian Cities & General Post Office (GPO) PIN Codes</h2>
-        <p>Quick reference list of major metropolitan cities and state capitals in India:</p>
-        <table>
-            <thead>
-                <tr>
-                    <th>City / Capital</th>
-                    <th>State / UT</th>
-                    <th>Main PIN Code</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td>New Delhi (GPO)</td>
-                    <td>Delhi</td>
-                    <td>110001</td>
-                </tr>
-                <tr>
-                    <td>Mumbai (GPO)</td>
-                    <td>Maharashtra</td>
-                    <td>400001</td>
-                </tr>
-                <tr>
-                    <td>Hyderabad (GPO)</td>
-                    <td>Telangana</td>
-Use code with caution.
-500001
-Bengaluru (GPO)
-Karnataka560001Chennai (GPO)
-Tamil Nadu600001Kolkata (GPO)
-West Bengal700001Amaravati / Vijayawada
-Andhra Pradesh520001Jaipur (GPO)
-Rajasthan302001Frequently Asked Questions (FAQ)
-1. How can I find my area's PIN code on India PIN Finder?
-You can search in three ways: enter a 6-digit PIN code directly, select your State and District from the dropdown menu, or type your village or post office name in the third search box.
-2. Can multiple villages share the same PIN code?
-Yes, in rural and semi-urban areas, a single Sub Post Office (SO) often serves multiple nearby Branch Post Offices (BO) and villages under the same 6-digit PIN code.
-3. What do HO, SO, and BO mean in post office results?
-HO stands for Head Office (main post office in a district), SO stands for Sub Office, and BO stands for Branch Office (usually located in villages).
-4. Is the postal data on this website official?
-Yes, the PIN code and post office records are sourced from the official Department of Posts (India Post) public datasets.
-Home
-About
-Contact
-Privacy Policy
-© 2026 India PIN Finder. All Rights Reserved.
-// API ADDRESS
-const BASE =
-"https://aniket-thapa.github.io/india-pincode-api";
-// ELEMENTS
-const stateSelect =
-document.getElementById("stateSelect");
-const districtSelect =
-document.getElementById("districtSelect");
-const stateDistrictBtn =
-document.getElementById("stateDistrictBtn");
-const messageBox =
-document.getElementById("message");
-const resultsBox =
-document.getElementById("results");
-// MESSAGE DISPLAY
-function showMessage(message, type = "info") {
-messageBox.style.display = "block";
-messageBox.textContent = message;
-if (type === "error") {
-messageBox.style.background = "#fee2e2";
-messageBox.style.color = "#991b1b";
-} else if (type === "success") {
-messageBox.style.background = "#dcfce7";
-messageBox.style.color = "#166534";
-} else {
-messageBox.style.background = "#e0f2fe";
-messageBox.style.color = "#075985";
-}
-}
-// CLEAR RESULTS
-function clearResults() {
-resultsBox.innerHTML = "";
-}
-// SAFE TEXT
-function escapeHTML(value) {
-return String(value ?? "").replace(/[&<>"']/g, function(char) {
-return {
-"&": "&",
-"<": "<",
-">": ">",
-'"': """,
-"'": "'"
-}[char];
-});
-}
-// FETCH JSON DATA
-async function getJSON(url) {
-const response = await fetch(url);
-if (!response.ok) {
-throw new Error("Data could not be loaded.");
-}
-return await response.json();
-}
-// LOAD ALL STATES WHEN WEBSITE OPENS
-async function loadStates() {
-stateSelect.innerHTML =
-'Loading States...';
-try {
-const states = await getJSON(BASE + "/states.json");
-stateSelect.innerHTML =
-'Select State';
-states.forEach(state => {
-const option = document.createElement("option");
-option.value = state.slug;
-option.textContent = state.name;
-stateSelect.appendChild(option);
-});
-showMessage(
-"All States and Union Territories loaded. Please select a State."
-);
-} catch (error) {
-stateSelect.innerHTML =
-'Unable to load States';
-showMessage(
-"State list could not be loaded. Please refresh the website.",
-"error"
-);
-}
-}
-// LOAD DISTRICTS AFTER STATE SELECTION
-async function loadDistricts() {
-clearResults();
-districtSelect.innerHTML =
-'Loading Districts...';
-districtSelect.disabled = true;
-stateDistrictBtn.disabled = true;
-const stateSlug = stateSelect.value;
-if (!stateSlug) {
-districtSelect.innerHTML =
-'First Select State';
-return;
-}
-showMessage("Loading districts. Please wait...");
-try {
-const data = await getJSON(
-BASE + "/states/" + encodeURIComponent(stateSlug) + ".json"
-);
-districtSelect.innerHTML =
-'Select District';
-data.districts.forEach(district => {
-const option = document.createElement("option");
-option.value = district.slug;
-option.textContent = district.name;
-districtSelect.appendChild(option);
-});
-districtSelect.disabled = false;
-showMessage(
-data.districts.length +
-" districts loaded for " + data.name +
-". Please select a District.",
-"success"
-);
-} catch (error) {
-districtSelect.innerHTML =
-'Districts could not be loaded';
-showMessage(
-"District list could not be loaded. Please try again.",
-"error"
-);
-}
-}
-// ENABLE SEARCH WHEN BOTH ARE SELECTED
-districtSelect.addEventListener("change", function() {
-stateDistrictBtn.disabled =
-!(stateSelect.value && districtSelect.value);
-});
-// DISPLAY POST OFFICE RESULTS
-function displayOffices(offices, state, district, defaultPin = "") {
-clearResults();
-if (!offices || offices.length === 0) {
-showMessage("No matching postal records found.", "error");
-return;
-}
-showMessage(
-offices.length + " result(s) found.",
-"success"
-);
-offices.forEach(office => {
-const name =
-office.officeName ||
-office.Name ||
-"Not available";
-const pin =
-office.pincode ||
-office.Pincode ||
-defaultPin ||
-"Not available";
-const officeState =
-state ||
-office.State ||
-"Not available";
-const officeDistrict =
-district ||
-office.District ||
-"Not available";
-const officeType =
-office.officeType ||
-office.BranchType ||
-"Not available";
-const delivery =
-office.deliveryStatus ||
-office.DeliveryStatus ||
-"Not available";
-const card = document.createElement("div");
-card.className = "result-card";
-card.innerHTML = `
-${escapeHTML(name)}
-State:
-${escapeHTML(officeState)}
-
-District:
-${escapeHTML(officeDistrict)}
-
-Village / Post Office:
-${escapeHTML(name)}
-
-PIN Code:
-${escapeHTML(pin)}
-
-Office Type:
-${escapeHTML(officeType)}
-
-Delivery Status:
-${escapeHTML(delivery)}
-`;
-resultsBox.appendChild(card);
-});
-}
-// 1. SEARCH BY PIN CODE
-async function searchPin() {
-const pin =
-document.getElementById("pinInput").value.trim();
-clearResults();
-if (!/^[0-9]{6}$/.test(pin)) {
-showMessage(
-"Please enter a valid 6-digit PIN Code.",
-"error"
-);
-return;
-}
-showMessage("Searching PIN Code...");
-try {
-const data = await getJSON(
-BASE + "/pincodes/" + encodeURIComponent(pin) + ".json"
-);
-if (!data.offices || data.offices.length === 0) {
-showMessage(
-"No post offices found for this PIN Code.",
-"error"
-);
-return;
-}
-displayOffices(
-data.offices,
-data.state,
-data.district,
-pin
-);
-} catch (error) {
-showMessage(
-"PIN Code search failed. Please try again.",
-"error"
-);
-}
-}
-// 2. SEARCH BY STATE AND DISTRICT
-async function searchDistrict() {
-const stateSlug = stateSelect.value;
-const districtSlug = districtSelect.value;
-clearResults();
-if (!stateSlug || !districtSlug) {
-showMessage(
-"Please select both State and District.",
-"error"
-);
-return;
-}
-showMessage("Loading Post Offices. Please wait...");
-stateDistrictBtn.disabled = true;
-try {
-const data = await getJSON(
-BASE + "/districts/" +
-encodeURIComponent(stateSlug) + "/" +
-encodeURIComponent(districtSlug) + ".json"
-);
-displayOffices(
-data.offices,
-data.state,
-data.district
-);
-} catch (error) {
-showMessage(
-"District information could not be loaded. Please try again.",
-"error"
-);
-} finally {
-stateDistrictBtn.disabled = false;
-}
-}
-// 3. SEARCH BY VILLAGE OR POST OFFICE
-async function searchPlace() {
-const place =
-document.getElementById("placeInput").value.trim();
-clearResults();
-if (place.length < 2) {
-showMessage(
-"Please enter at least 2 letters.",
-"error"
-);
-return;
-}
-showMessage("Searching Village / Post Office...");
-try {
-const data = await getJSON(
-"https://api.postalpincode.in/postoffice/" +
-encodeURIComponent(place)
-);
-if (
-!Array.isArray(data) ||
-!data[0] ||
-data[0].Status !== "Success" ||
-!data[0].PostOffice
-) {
-showMessage(
-"No matching Village or Post Office found.",
-"error"
-);
-return;
-}
-const offices = data[0].PostOffice;
-const uniqueOffices = offices.filter((office, index, array) => {
-return array.findIndex(item =>
-item.Name === office.Name &&
-item.Pincode === office.Pincode &&
-item.District === office.District
-) === index;
-});
-const correctedOffices=uniqueOffices.map(office=>{
-if(
-office.Name &&
-office.Name.toLowerCase()==="mogalgidda" &&
-String(office.Pincode)==="509410"
-){
-return {...office,District:"Ranga Reddy"};
-}
-return office;
-});
-displayOffices(correctedOffices);
-} catch (error) {
-showMessage(
-"Village / Post Office search failed. Please try again.",
-"error"
-);
-}
-}
-// START WEBSITE
-loadStates();
-
-### ఈ కోడ్ అప్‌డేట్ చేసిన తర్వాత మీరు చేయవలసిన 2 పనులు:
-1. ఈ కోడ్‌ను GitHub లో Commit చేశాక **2 నిమిషాలు** ఆగండి (సైట్ అప్‌డేట్ అవ్వడానికి).
-2. ఆ తర్వాత **Google Search Console** లోకి వెళ్లి, పైభాగంలో ఉన్న సెర్చ్ బార్‌లో మీ URL (`https://xelansmarkets34-netizen.github.io/INDIA-PIN-FINDER/`) వేసి మళ్ళీ **"Request Indexing"** పై క్లిక్ చేయండి.
-
-<FollowUp>
-మీ GitHub రిపోజిటరీలో మిగిలిన సెటప్ కూడా పూర్తి చేయడానికి, మీకు ఈ క్రింది ఫైల్స్ కోడ్ అవసరమా:
-* గూగుల్ బాట్‌కు మార్గనిర్దేశం చేసే **`sitemap.xml` మరియు `robots.txt` ఫైల్స్ కోడ్**
-* ఫుటర్‌లో ఉన్న **`about.html`, `contact.html`, `privacy.html` పేజీల పూర్తి HTML కోడ్** (ఇవి లేకపోతే గూగుల్ 404 ఎర్రర్ చూపించే అవకాశం ఉంది)
-</FollowUp>
+</body>
+</html>
