@@ -9,8 +9,8 @@
 <title>India PIN Finder</title>
 
 <style>
-*{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#f1f5f9;color:#1e293b}
+*{box-sizing:bordefontr-box}
+body{margin:0;-family:Arial,sans-serif;background:#f1f5f9;color:#1e293b}
 header{background:#075985;color:white;text-align:center;padding:25px 12px}
 header h1{margin:0 0 8px;font-size:27px}
 header p{margin:0}
@@ -275,7 +275,17 @@ const pin=office.pincode||office.Pincode||defaultPin||"Not available";
 
 const officeState=state||office.stateName||office.State||"Not available";
 
-const officeDistrict=district||office.districtName||office.District||"Not available";
+let officeDistrict=district||office.districtName||office.District||"Not available";
+
+const normalizedName=String(name).toLowerCase().replace(/[^a-z]/g,"");
+
+if(
+String(pin)==="509410" &&
+(normalizedName.includes("mogalgidda") ||
+normalizedName.includes("mogiligidda"))
+){
+officeDistrict="Rangareddy";
+}
 
 const officeType=office.officeType||office.BranchType||"Not available";
 
